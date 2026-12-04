@@ -64,7 +64,7 @@ const schemaService = {
   "serviceType": "Desarrollo de carta digital con QR y pedido por WhatsApp",
   "provider": { "@id": `${SITE}/#organization` },
   "areaServed": ["Argentina", "México", "Colombia", "Chile", "Perú", "España"].map((name) => ({ "@type": "Country", name })),
-  "description": "Carta digital con la marca del local, editable desde una planilla de Google, con QR y pedido por WhatsApp opcional. Desarrollo en pago único desde AR$ 175.000; hosting y mantenimiento AR$ 25.000 por mes.",
+  "description": "Carta digital con la marca del local, editable desde una planilla de Google, con QR y pedido por WhatsApp opcional. Desarrollo en pago único desde AR$ 175.000; hosting y mantenimiento AR$ 20.000 por mes.",
 };
 
 const schemaFAQ = {
@@ -1101,7 +1101,7 @@ function Planes() {
                 <s className="mr-3 text-xl font-bold text-[var(--color-muted)]">
                   <span className="sr-only">Precio anterior </span>AR$ 35.000
                 </s>
-                AR$ 25.000 / mes
+                AR$ 20.000 / mes
               </div>
               <div className="font-mono-tech text-xs text-[var(--color-muted)] mb-5">hosting + subdominio + mantenimiento</div>
               <ul className="space-y-3 mb-6">

@@ -34,7 +34,7 @@ export type Rubro = {
 const FAQ_COMUN: Array<[string, string]> = [
   [
     "¿Cuánto sale y qué incluye el precio?",
-    "El desarrollo es un pago único (Carta Digital AR$ 175.000, Carta + Pedido por WhatsApp AR$ 225.000) y no incluye hosting. Si no tenés dónde alojarla, la alojamos nosotros en un subdominio por AR$ 25.000 por mes, con mantenimiento incluido.",
+    "El desarrollo es un pago único (Carta Digital AR$ 175.000, Carta + Pedido por WhatsApp AR$ 225.000) y no incluye hosting. Si no tenés dónde alojarla, la alojamos nosotros en un subdominio por AR$ 20.000 por mes, con mantenimiento incluido.",
   ],
   [
     "¿Cómo actualizo precios y platos?",
@@ -73,7 +73,7 @@ export const RUBROS: Rubro[] = [
       key: "carta",
       nombre: "Carta Digital",
       precio: "AR$ 175.000",
-      nota: "Pago único de desarrollo. Hosting opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Hosting opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Mi café necesita saber de tecnología?", "No. Te entregamos todo funcionando y la planilla lista para que la completes. Si algo no podés hacer vos, lo hacemos nosotros."],
@@ -108,7 +108,7 @@ export const RUBROS: Rubro[] = [
       key: "carta_pedido",
       nombre: "Carta + Pedido por WhatsApp",
       precio: "AR$ 225.000",
-      nota: "Pago único de desarrollo. Hosting opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Hosting opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Cómo recibo los pedidos?", "Por WhatsApp, en tu número. El cliente confirma desde la carta y se abre la conversación con el pedido ya escrito: productos, cantidades y total."],
@@ -142,7 +142,7 @@ export const RUBROS: Rubro[] = [
       key: "carta",
       nombre: "Carta Digital",
       precio: "AR$ 175.000",
-      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Hosting opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Hosting opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Puedo usar mi propio dominio?", "Sí. Si ya tenés hosting y dominio, te entregamos la carta lista para publicar. Si preferís, la alojamos en un subdominio nuestro."],
@@ -178,7 +178,7 @@ export const RUBROS: Rubro[] = [
       key: "carta_pedido",
       nombre: "Carta + Pedido por WhatsApp",
       precio: "AR$ 225.000",
-      nota: "Pago único de desarrollo. Carta sola: AR$ 175.000. Hosting opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Carta sola: AR$ 175.000. Hosting opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Sirve si cambio de lugar todos los días?", "Sí. La carta no depende de un local fijo: el QR abre siempre la misma dirección y vos actualizás el contenido cuando quieras."],
@@ -231,7 +231,7 @@ export const RUBROS: Rubro[] = [
       key: "carta",
       nombre: "Carta Digital",
       precio: "AR$ 175.000",
-      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿El cliente tiene que instalar algo para ver la carta?", "No. El QR abre la carta directo en el navegador del celular, en cualquier teléfono con cámara."],
@@ -274,7 +274,7 @@ export const RUBROS: Rubro[] = [
       key: "carta",
       nombre: "Carta Digital",
       precio: "AR$ 175.000",
-      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Tengo que saber de tecnología?", "No. Nos pasás tu carta y nosotros hacemos la parte digital. Cambiar un precio después es editar una celda."],
@@ -328,7 +328,7 @@ export const RUBROS: Rubro[] = [
       key: "carta",
       nombre: "Carta Digital",
       precio: "AR$ 175.000",
-      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 25.000 por mes.",
+      nota: "Pago único de desarrollo. Pedido por WhatsApp: AR$ 225.000. Mantenimiento opcional: AR$ 20.000 por mes.",
     },
     faq: [
       ["¿Puedo mostrar la cerveza que sale de la canilla hoy?", "Sí. Es una fila más de la planilla: la cambiás y la carta se actualiza al instante."],
