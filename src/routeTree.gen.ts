@@ -26,6 +26,7 @@ import { Route as HubRouteImport } from './routes/hub'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MenuQrParaRestaurantesRouteImport } from './routes/menu-qr-para-restaurantes'
 import { Route as MesaConectadaRouteImport } from './routes/mesa-conectada'
+import { Route as TarjetaFidelidadRouteImport } from './routes/tarjeta-fidelidad'
 import { Route as AdminNuevoRouteImport } from './routes/admin_.nuevo'
 import { Route as CartaSlugRouteImport } from './routes/carta.$slug'
 
@@ -117,6 +118,11 @@ const MesaConectadaRoute = MesaConectadaRouteImport.update({
   path: '/mesa-conectada',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TarjetaFidelidadRoute = TarjetaFidelidadRouteImport.update({
+  id: '/tarjeta-fidelidad',
+  path: '/tarjeta-fidelidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminNuevoRoute = AdminNuevoRouteImport.update({
   id: '/admin_/nuevo',
   path: '/admin/nuevo',
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/menu-qr-para-restaurantes': typeof MenuQrParaRestaurantesRoute
   '/mesa-conectada': typeof MesaConectadaRoute
+  '/tarjeta-fidelidad': typeof TarjetaFidelidadRoute
   '/admin/nuevo': typeof AdminNuevoRoute
   '/carta/$slug': typeof CartaSlugRoute
 }
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/menu-qr-para-restaurantes': typeof MenuQrParaRestaurantesRoute
   '/mesa-conectada': typeof MesaConectadaRoute
+  '/tarjeta-fidelidad': typeof TarjetaFidelidadRoute
   '/admin/nuevo': typeof AdminNuevoRoute
   '/carta/$slug': typeof CartaSlugRoute
 }
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/menu-qr-para-restaurantes': typeof MenuQrParaRestaurantesRoute
   '/mesa-conectada': typeof MesaConectadaRoute
+  '/tarjeta-fidelidad': typeof TarjetaFidelidadRoute
   '/admin_/nuevo': typeof AdminNuevoRoute
   '/carta/$slug': typeof CartaSlugRoute
 }
@@ -212,6 +221,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/menu-qr-para-restaurantes'
     | '/mesa-conectada'
+    | '/tarjeta-fidelidad'
     | '/admin/nuevo'
     | '/carta/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -233,6 +243,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/menu-qr-para-restaurantes'
     | '/mesa-conectada'
+    | '/tarjeta-fidelidad'
     | '/admin/nuevo'
     | '/carta/$slug'
   id:
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/menu-qr-para-restaurantes'
     | '/mesa-conectada'
+    | '/tarjeta-fidelidad'
     | '/admin_/nuevo'
     | '/carta/$slug'
   fileRoutesById: FileRoutesById
@@ -276,6 +288,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MenuQrParaRestaurantesRoute: typeof MenuQrParaRestaurantesRoute
   MesaConectadaRoute: typeof MesaConectadaRoute
+  TarjetaFidelidadRoute: typeof TarjetaFidelidadRoute
   AdminNuevoRoute: typeof AdminNuevoRoute
   CartaSlugRoute: typeof CartaSlugRoute
 }
@@ -401,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MesaConectadaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tarjeta-fidelidad': {
+      id: '/tarjeta-fidelidad'
+      path: '/tarjeta-fidelidad'
+      fullPath: '/tarjeta-fidelidad'
+      preLoaderRoute: typeof TarjetaFidelidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin_/nuevo': {
       id: '/admin_/nuevo'
       path: '/admin/nuevo'
@@ -436,6 +456,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MenuQrParaRestaurantesRoute: MenuQrParaRestaurantesRoute,
   MesaConectadaRoute: MesaConectadaRoute,
+  TarjetaFidelidadRoute: TarjetaFidelidadRoute,
   AdminNuevoRoute: AdminNuevoRoute,
   CartaSlugRoute: CartaSlugRoute,
 }

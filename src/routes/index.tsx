@@ -8,6 +8,7 @@ import { Nav, Footer, BrutalBtn, WhatsAppFloatButton, useReveal, Preloader } fro
 import { FaqHome, FAQ_HOME_ITEMS } from "@/components/FaqHome";
 import { CartasHechas } from "@/components/CartasEjemplo";
 import { HubPropioResumen } from "@/components/HubPropio";
+import { PlanillaViva } from "@/components/PlanillaViva";
 import { track } from "@/lib/analytics";
 import { waLink, type PlanKey } from "@/lib/whatsapp";
 
@@ -38,7 +39,7 @@ const schemaOrganization = {
   "name": "DISHub",
   "alternateName": ["Dishub", "DishHub", "Dish Hub", "getdishub"],
   "url": SITE,
-  "logo": `${SITE}/favicon.ico`,
+  "logo": `${SITE}/apple-touch-icon.png`,
   "description": "Hub digital para locales gastronómicos: carta digital, QR, pedidos por WhatsApp y mesas conectadas.",
   "areaServed": ["Argentina", "México", "Colombia", "Chile", "Perú", "España"].map((name) => ({ "@type": "Country", name })),
   "email": "hola@getdishub.app",
@@ -62,7 +63,7 @@ const schemaService = {
   "name": "Carta digital para restaurantes y cafés",
   "serviceType": "Desarrollo de carta digital con QR y pedido por WhatsApp",
   "provider": { "@id": `${SITE}/#organization` },
-  "areaServed": { "@type": "Country", "name": "Argentina" },
+  "areaServed": ["Argentina", "México", "Colombia", "Chile", "Perú", "España"].map((name) => ({ "@type": "Country", name })),
   "description": "Carta digital con la marca del local, editable desde una planilla de Google, con QR y pedido por WhatsApp opcional. Desarrollo en pago único desde AR$ 175.000; hosting y mantenimiento AR$ 25.000 por mes.",
 };
 
@@ -256,12 +257,13 @@ function Hero() {
             Y AL DÍA.
           </h1>
           <p className="font-sans text-lg text-[var(--color-muted)] mb-10 max-w-xl leading-relaxed">
-            DISHub es el hub digital de tu local: carta, pedidos y mesas en un solo lugar. Hoy arrancás con tu carta, el QR y el pedido por WhatsApp; el resto se suma cuando lo necesites.
+            DISHub es el hub digital para restaurantes, bares, cafés, pizzerías, dark kitchens y food trucks: carta, pedidos y mesas en un solo lugar. Hoy arrancás con tu carta, el QR y el pedido por WhatsApp; el resto se suma cuando lo necesites.
           </p>
           <div className="flex flex-wrap gap-4">
             <BrutalBtn href="#planes" variant="primary" onClick={() => track("cta_ver_planes")}>Ver planes <ArrowRight size={16} /></BrutalBtn>
             <BrutalBtn href="#como" variant="secondary" onClick={() => track("cta_demo")}>Ver demo en vivo</BrutalBtn>
           </div>
+          <p className="mt-8 inline-block font-display font-extrabold uppercase tracking-wide text-lg sm:text-2xl bg-(--color-accent) text-(--color-bg) px-5 py-3" style={{ boxShadow: "5px 5px 0 var(--color-accent-shadow)" }}>★ 15 días de prueba gratis, antes de pagar</p>
         </div>
         <div className="lg:col-span-2 reveal flex justify-center items-center">
           <iframe
@@ -359,6 +361,11 @@ function Hub() {
               </span>
               <h3 className="font-display font-bold uppercase tracking-wide text-[var(--color-text)] mb-2">{t}</h3>
               <p className="font-sans text-sm text-[var(--color-muted)] leading-relaxed">{d}</p>
+              {t === "Tarjeta de fidelización" && (
+                <a href="/tarjeta-fidelidad" className="mt-4 font-mono-tech text-xs uppercase tracking-widest text-(--color-accent) hover:underline">
+                  Ver cómo funciona →
+                </a>
+              )}
             </div>
             );
           })}
@@ -826,7 +833,7 @@ function Productos() {
 function Como() {
   const steps = [
     ["01", "NOS PASÁS TU CARTA", "Tu carta, tu logo y los datos del local: horarios, Instagram y dirección."],
-    ["02", "LA ARMAMOS CON TU MARCA", "Te la mostramos para que la apruebes y te dejamos tu planilla de Google para editarla."],
+    ["02", "LA ARMAMOS CON TU MARCA", "En alrededor de una semana la probás 15 días gratis; si la aprobás, te dejamos tu planilla de Google para editarla."],
     ["03", "SALÍS AL AIRE", "Carta online y QR listos para imprimir, en tu dominio o en un subdominio nuestro."],
   ];
   return (
@@ -1028,7 +1035,7 @@ function Planes() {
           PLANES <span className="text-(--color-text)">DIS</span><span className="text-(--color-accent)">Hub</span>
         </h2>
         <p className="reveal font-mono-tech text-xs uppercase tracking-widest text-[var(--color-muted)] text-center mb-16">
-          // desarrollo en un solo pago · hosting opcional
+          // 15 días de prueba gratis · desarrollo en un solo pago · hosting opcional
         </p>
         <div className="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
           <PlanCard
@@ -1040,6 +1047,7 @@ function Planes() {
               [true,  "Planilla de Google para editar precios y platos"],
               [true,  "QR de la carta (archivo listo para imprimir)"],
               [true,  "Datos del local: Instagram, WiFi, horarios y cómo llegar"],
+              [true,  "Link directo a tus reseñas de Google"],
               [false, "Pedido por WhatsApp"],
               [false, "Especiales con vigencia automática"],
             ]}
@@ -1058,6 +1066,10 @@ function Planes() {
             cta="Quiero Carta + Pedido" plan="carta_pedido" borderColor="#E8743B" shadowColor="#b85a2b" badge="Recomendado"
           />
         </div>
+
+        <p className="reveal mt-8 text-center font-sans text-sm text-(--color-muted) max-w-3xl mx-auto">
+          Valores de diciembre 2026, en pesos argentinos. Incluyen el armado, la configuración y 30 días de ajustes después de publicar. Pago: 50 % al confirmar y 50 % contra publicación.
+        </p>
 
         <div id="hosting" className="mt-24">
           <h3 className="reveal font-display text-2xl sm:text-4xl font-extrabold text-center text-[var(--color-text)] mb-3">
@@ -1202,7 +1214,7 @@ const audiencias = [
   },
   {
     id: "pizza", label: "Pizzería / delivery",
-    body: "Tu cliente arma el pedido en la carta y te llega ordenado por WhatsApp. Sin comisiones por venta.",
+    body: "También para dark kitchens y food trucks. Tu cliente arma el pedido en la carta y te llega ordenado por WhatsApp. Sin comisiones por venta.",
     plan: "CARTA + PEDIDO", stat: "0% de comisiones",
   },
   {
@@ -1330,6 +1342,7 @@ function Index() {
       <CartasHechas />
       <PainSection />
       <Como />
+      <PlanillaViva />
       <Planes />
       {/* CasosReales: sacada temporalmente, faltan terminar los casos y reordenar la sección */}
       <ParaQuien />

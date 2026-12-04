@@ -1,12 +1,14 @@
 import type { PlanKey } from "@/lib/whatsapp";
 
-export type EjemploKey = "olazabal" | "pesto" | "lugo" | "ronnin" | "bastards";
+export type EjemploKey = "olazabal" | "pesto" | "lugo" | "ronnin" | "bastards" | "burgermust" | "killburg";
 
 export const EJEMPLOS: Record<EjemploKey, { nombre: string; tipo: string; nota: string; url: string }> = {
   olazabal: { nombre: "Olazábal", tipo: "Café", nota: "Carta con la marca del local", url: "/ejemplos/olazabal/index.html" },
   lugo: { nombre: "LUGO", tipo: "Panadería y repostería congelada", nota: "Listos para hornear en casa", url: "/ejemplos/lugo/index.html" },
   ronnin: { nombre: "Ronnin Pizza", tipo: "Pizzería", nota: "Carta de ejemplo con pedido por WhatsApp", url: "/ejemplos/ronnin/index.html" },
   bastards: { nombre: "bastard´s", tipo: "Hamburguesería", nota: "Menú de delivery con promos y carrito de pedido", url: "/ejemplos/bastards/index.html" },
+  burgermust: { nombre: "Burger Must", tipo: "Hamburguesería", nota: "Carta tipo feed de fotos, con carrito", url: "https://ronin-burga.netlify.app/" },
+  killburg: { nombre: "Kill Burg", tipo: "Hamburguesería de delivery", nota: "Demo con pedido por WhatsApp", url: "https://killburg-demo.vercel.app/" },
   pesto: { nombre: "PESTO", tipo: "Empanadas artesanales y pizzas napolitanas", nota: "Chivilcoy · Top 10 Mundial de la Empanada 2026", url: "/ejemplos/pesto/index.html" },
 };
 

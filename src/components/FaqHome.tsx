@@ -2,6 +2,9 @@ import { AccordionItem } from "@/components/site";
 
 export const FAQ_HOME_ITEMS: Array<[string, string]> = [
   ["¿Cómo es el proceso hasta estar online?", "Nos pasás tu carta y tu logo, la armamos con tu marca, la aprobás y sale al aire con su QR."],
+  ["¿Puedo probarla antes de pagar?", "Sí. Armamos la demo con tu marca y tus platos y la probás 15 días gratis antes de decidir."],
+  ["¿Cuánto tarda?", "Alrededor de una semana desde que nos pasás logo, platos y precios."],
+  ["¿Cómo se paga?", "El desarrollo se paga 50 % al confirmar y 50 % contra publicación, e incluye 30 días de ajustes después de publicar."],
   ["¿Cómo cambio precios o platos?", "Desde una planilla de Google, como editar un Excel. Sin paneles ni contraseñas."],
   ["¿Necesito saber de tecnología?", "No. Te entregamos todo funcionando y la planilla lista para que cargues tu carta."],
   ["¿Hay comisiones por venta?", "Cero. Lo que vendés es todo tuyo."],
