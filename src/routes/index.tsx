@@ -1068,7 +1068,7 @@ function Planes() {
         </div>
 
         <p className="reveal mt-8 text-center font-sans text-sm text-(--color-muted) max-w-3xl mx-auto">
-          Valores de diciembre 2026, en pesos argentinos. Incluyen el armado, la configuración y 30 días de ajustes después de publicar. Pago: 50 % al confirmar y 50 % contra publicación.
+          Valores de diciembre 2026/enero 2027, en pesos argentinos. Incluyen el armado, la configuración y 30 días de ajustes después de publicar. Pago: 50 % al confirmar y 50 % contra publicación.
         </p>
 
         <div id="hosting" className="mt-24">

@@ -74,7 +74,7 @@ const CASOS: Array<{ k: EjemploKey; estado: string; problema: string; solucion: 
       "La carta se recorre como un feed de fotos a pantalla completa, con vista en grilla y carrito para pedir por WhatsApp.",
   },
   {
-    k: "killburg",
+    k: "malajunta",
     estado: "Demo",
     problema: "En delivery cada burga tiene tamaños y extras, y tomar eso por mensaje lleva idas y vueltas.",
     solucion: "Burgas en tres tamaños, extras y el pedido listo para mandar por WhatsApp.",
