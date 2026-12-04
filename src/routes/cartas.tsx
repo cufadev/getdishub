@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, X } from "lucide-react";
 import { SimpleNav, useReveal, Preloader, ClosingCTA } from "@/components/site";
 import { Marco } from "@/components/CartasEjemplo";
 import { EJEMPLOS, type EjemploKey } from "@/lib/rubros";
@@ -79,15 +78,24 @@ const CASOS: Array<{ k: EjemploKey; estado: string; problema: string; solucion: 
     problema: "En delivery cada burga tiene tamaños y extras, y tomar eso por mensaje lleva idas y vueltas.",
     solucion: "Burgas en tres tamaños, extras y el pedido listo para mandar por WhatsApp.",
   },
+  {
+    k: "estiloburger",
+    estado: "Carta de ejemplo",
+    problema: "Muchas hamburgueserías tienen una identidad fuerte y una carta que se ve igual a cualquier otra.",
+    solucion: "Carta con estética de fanzine fotocopiado y carrito: el pedido sale armado por WhatsApp, para delivery o retiro.",
+  },
 ];
+
+/* Orden en la grilla: la grande primero y la ancha cierra la última fila. */
+const ORDEN: EjemploKey[] = ["pesto", "lugo", "bastards", "ronnin", "burgermust", "olazabal", "malajunta", "estiloburger"];
 
 export const Route = createFileRoute("/cartas")({
   head: () => ({
     meta: [
       { title: "Cartas digitales hechas con DISHub | Café, pizzería, panadería — DISHub" },
-      { name: "description", content: "Siete cartas digitales: café, empanadas y pizzas, panadería congelada, hamburgueserías y pizzería con pedido por WhatsApp. Probalas en vivo." },
+      { name: "description", content: "Ocho cartas digitales: café, empanadas y pizzas, panadería congelada, hamburgueserías y pizzería con pedido por WhatsApp. Probalas en vivo." },
       { property: "og:title", content: "Cartas digitales hechas con DISHub" },
-      { property: "og:description", content: "Siete cartas, cada una con su estilo. El problema de cada rubro y cómo lo resuelve la carta." },
+      { property: "og:description", content: "Ocho cartas, cada una con su estilo. El problema de cada rubro y cómo lo resuelve la carta." },
       { property: "og:url", content: "https://getdishub.app/cartas" },
       { property: "og:image", content: "https://getdishub.app/og-image.png" },
     ],
@@ -107,49 +115,63 @@ function CartasPage() {
 
       <section className="border-b border-(--color-border)">
         <div className="mx-auto max-w-4xl px-6 pt-20 pb-12 text-center">
-          <h1 className="reveal font-display text-4xl sm:text-6xl font-extrabold">SIETE CARTAS. SIETE PROBLEMAS.</h1>
+          <h1 className="reveal font-display text-4xl sm:text-6xl font-extrabold">OCHO CARTAS. OCHO ESTILOS.</h1>
           <p className="reveal font-sans text-lg text-(--color-muted) leading-relaxed mt-5">
-            Cada local tiene su problema y su marca. Mirá la carta en vivo y cómo se resolvió. Tocá y navegá: es lo que ve un cliente al escanear el QR.
+            Cada local tiene su marca y su forma de vender. Mirá las cartas en vivo. Tocá y navegá: es lo que ve un cliente al escanear el QR.
           </p>
         </div>
       </section>
 
-      {CASOS.map((c, i) => {
-        const e = EJEMPLOS[c.k];
-        return (
-          <section key={c.k} className="border-b border-(--color-border)">
-            <div className="mx-auto max-w-5xl px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-              <div className={`reveal flex justify-center ${i % 2 ? "md:order-2" : ""}`}>
-                <Marco k={c.k} />
-              </div>
-              <div className="reveal">
-                <span
-                  className="inline-block px-2 py-1 mb-4 font-mono-tech text-[11px] uppercase tracking-widest"
-                  style={{ border: "1px solid var(--color-border)", color: "var(--color-muted)" }}
-                >
-                  {c.estado} · {e.tipo}
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase mb-8">{e.nombre}</h2>
-                <div className="p-5 mb-4" style={{ border: "2px dashed var(--color-border)", background: "var(--color-surface)" }}>
-                  <p className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest text-(--color-muted) mb-2">
-                    <X size={14} /> El problema
-                  </p>
-                  <p className="font-sans text-(--color-muted) leading-relaxed">{c.problema}</p>
+      <section className="border-b border-(--color-border)">
+        <div className="mx-auto max-w-6xl px-6 py-16 grid grid-flow-row-dense gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {ORDEN.map((k) => {
+            const c = CASOS.find((x) => x.k === k)!;
+            const e = EJEMPLOS[k];
+            const grande = k === "pesto";
+            const ancha = k === "olazabal";
+                        return (
+              <article
+                key={k}
+                className={`reveal p-5 flex flex-col items-center gap-5 min-w-0 ${
+                  grande ? "md:col-span-2 lg:row-span-2" : ancha ? "md:col-span-2 lg:flex-row lg:items-start" : ""
+                }`}
+                style={{
+                  background: "var(--color-surface)",
+                  border: grande ? "2px solid var(--color-accent)" : "2px solid var(--color-border)",
+                }}
+              >
+                <div className={`shrink-0 ${grande ? "w-[302px] h-[566px] lg:w-[423px] lg:h-[793px]" : "w-[212px] h-[397px]"}`}>
+                  <div className={`w-[300px] origin-top-left ${grande ? "lg:scale-[1.4]" : "scale-[0.7]"}`}>
+                    <Marco k={k} />
+                  </div>
                 </div>
-                <div
-                  className="p-5"
-                  style={{ border: "2px solid var(--color-accent)", background: "var(--color-surface)", boxShadow: "5px 5px 0 var(--color-accent-shadow)" }}
-                >
-                  <p className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest text-(--color-accent) mb-2">
-                    <Check size={14} /> Cómo lo resuelve DISHub
-                  </p>
-                  <p className="font-sans text-(--color-text) leading-relaxed">{c.solucion}</p>
+                <div className="min-w-0 self-stretch flex flex-col flex-1">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-widest text-(--color-muted)">
+                    {c.estado} · {e.tipo}
+                  </span>
+                  <h2 className={`font-display font-extrabold uppercase mt-2 mb-3 ${grande ? "text-4xl" : "text-xl"}`}>{e.nombre}</h2>
+                  {grande || ancha ? (
+                    <>
+                      <p className="font-sans text-sm text-(--color-muted) leading-relaxed mb-3">{c.problema}</p>
+                      <p className="font-sans text-sm text-(--color-text) leading-relaxed mb-4">{c.solucion}</p>
+                    </>
+                  ) : (
+                    <p className="font-sans text-sm text-(--color-muted) leading-relaxed mb-4">{e.nota}</p>
+                  )}
+                  <a
+                    href={e.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-auto font-mono-tech text-xs uppercase tracking-widest text-(--color-accent) hover:underline"
+                  >
+                    Abrir en pantalla completa →
+                  </a>
                 </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       <ClosingCTA />
     </div>

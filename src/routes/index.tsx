@@ -316,10 +316,10 @@ const HUB_MODULES: Array<[string, string, HubEstado]> = [
   ["Carta digital", "Tu carta con tu marca, editable desde una planilla de Google.", "hoy"],
   ["QR por mesa y mostrador", "Un QR que siempre lleva a la carta actualizada.", "hoy"],
   ["Pedido por WhatsApp", "El cliente arma el pedido y te llega ordenado, sin comisiones.", "hoy"],
+  ["Link en bio de tu local", "Un solo link para Instagram y WhatsApp con tu carta, pedido, ubicación y horarios. No es una lista de links genérica: está hecho para tu local y se conecta con todo lo demás.", "hoy"],
   ["Tarjeta de fidelización", "Una tarjeta en el Wallet del celular para que tus clientes vuelvan, con campañas solo a quienes aceptan.", "desarrollo"],
-  ["Link en bio de tu local", "Un solo link para Instagram y WhatsApp con tu carta, pedido, ubicación y horarios. No es una lista de links genérica: está hecho para tu local y se conecta con todo lo demás.", "desarrollo"],
-  ["Mesa Conectada (NFC + QR)", "Apoyan el teléfono en la mesa y tienen carta, WiFi y reseñas del local.", "proximo"],
-  ["Llamar al mozo y pedir la cuenta", "Desde la mesa, sin levantar la mano.", "proximo"],
+  ["Mesa Conectada (NFC + QR)", "Un atril en cada mesa: acercan el teléfono o escanean y tienen el menú, las reservas, el WiFi y las reseñas del local.", "proximo"],
+  ["Cartelería luminosa", "Carteles circulares de fachada, tipo bandera, con la marca de tu local para que te vean desde la vereda.", "proximo"],
   ["Reservas online", "Confirmación automática, sin perderlas en el hilo de WhatsApp.", "proximo"],
   ["Pagos desde la mesa", "Mercado Pago o Stripe, sin esperar al mozo.", "proximo"],
 ];
@@ -364,6 +364,11 @@ function Hub() {
               {t === "Tarjeta de fidelización" && (
                 <a href="/tarjeta-fidelidad" className="mt-4 font-mono-tech text-xs uppercase tracking-widest text-(--color-accent) hover:underline">
                   Ver cómo funciona →
+                </a>
+              )}
+              {t === "Link en bio de tu local" && (
+                <a href="/hub" className="mt-4 font-mono-tech text-xs uppercase tracking-widest text-(--color-accent) hover:underline">
+                  Ver ejemplos →
                 </a>
               )}
             </div>

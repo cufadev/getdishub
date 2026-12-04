@@ -6,11 +6,10 @@ import { HubPropio } from "@/components/HubPropio";
 export const Route = createFileRoute("/hub")({
   head: () => ({
     meta: [
-      { title: "Link en bio para restaurantes | Carta, pedido y reservas en un solo link — DISHub" },
-      { name: "description", content: "Un link en bio hecho para gastronomía: carta, pedido por WhatsApp, reservas y fidelización con tu marca, en un solo link para Instagram." },
+      { title: "Link en bio para restaurantes | Carta y pedido en un solo link — DISHub" },
+      { name: "description", content: "Un link en bio hecho para gastronomía: carta, pedido por WhatsApp, ubicación y horarios con tu marca, en un solo link para Instagram." },
       { property: "og:title", content: "Link en bio para restaurantes | DISHub" },
-      { property: "og:description", content: "Un solo link para Instagram y WhatsApp con tu carta, pedido, reservas y fidelización. Con tu marca." },
-      { name: "robots", content: "noindex, follow" },
+      { property: "og:description", content: "Un solo link para Instagram y WhatsApp con tu carta, pedido, ubicación y horarios. Con tu marca." },
       { property: "og:url", content: "https://getdishub.app/hub" },
       { property: "og:image", content: "https://getdishub.app/og-image.png" },
     ],

@@ -3,7 +3,7 @@ import { ArrowRight, Check, X, MapPin, MessageCircle, UtensilsCrossed, CalendarD
 import { BrutalBtn } from "@/components/site";
 
 /* Link en bio propio de DISHub: mockup de celular + comparación contra un link genérico.
-   Estado: en desarrollo (no mostrarlo como disponible hasta que exista). */
+   Estado: disponible. No prometer reservas ni fidelización: todavía no existen. */
 
 type Icono = typeof UtensilsCrossed;
 type Marca = {
@@ -37,7 +37,7 @@ const MARCAS: Marca[] = [
     logo: { src: "/ejemplos/ardente/logo.jpeg", w: 52, h: 52, radius: 12 },
     tagline: ["LA #PIZZA #VERACE", "DA ASPORTO O DELIVERY"],
     saludo: ["Bienvenido,", "arrancamos"],
-    links: [[UtensilsCrossed, "Carta", "Todas las pizzas"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Reservas", "Guardá tu mesa"], [Star, "Reseña", "Contanos qué tal"]],
+    links: [[UtensilsCrossed, "Carta", "Todas las pizzas"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Horarios", "Cuándo abrimos"], [Star, "Reseña", "Contanos qué tal"]],
   },
   {
     id: "olazabal", layout: "centrado", arte: "/ejemplos/olazabal/assets/hombre-cafe-crema.svg", nombre: "Olazábal", tipo: "Café", host: "olazabal.getdishub.app",
@@ -46,7 +46,7 @@ const MARCAS: Marca[] = [
     logo: { src: "/ejemplos/olazabal/assets/logo-crema.svg", w: 104, h: 52 },
     tagline: ["CAFÉ", "BUENOS AIRES"],
     saludo: ["Buen día,", "un cafecito"],
-    links: [[UtensilsCrossed, "Carta", "Café y pastelería"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Reservas", "Guardá tu mesa"], [Star, "Reseña", "Contanos qué tal"]],
+    links: [[UtensilsCrossed, "Carta", "Café y pastelería"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Horarios", "Cuándo abrimos"], [Star, "Reseña", "Contanos qué tal"]],
   },
   {
     id: "pesto", layout: "editorial", nombre: "PESTO", tipo: "Empanadas y pizzas", host: "pesto.getdishub.app",
@@ -73,7 +73,7 @@ const MARCAS: Marca[] = [
     logo: { text: "RONNIN", size: 34 },
     tagline: ["PIZZA PARA PEDIR", "POR WHATSAPP"],
     saludo: ["Qué pizza,", "va hoy"],
-    links: [[UtensilsCrossed, "Carta", "Todas las pizzas"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Reservas", "Guardá tu mesa"], [Star, "Reseña", "Contanos qué tal"]],
+    links: [[UtensilsCrossed, "Carta", "Todas las pizzas"], [MessageCircle, "Pedir", "Por WhatsApp"], [CalendarDays, "Horarios", "Cuándo abrimos"], [Star, "Reseña", "Contanos qué tal"]],
   },
   {
     id: "bastards", layout: "ticket", nombre: "bastard´s", tipo: "Hamburguesería", host: "bastards.getdishub.app",
@@ -91,7 +91,7 @@ const COMPARACION: Array<[string, string, string]> = [
   ["Carta", "Un link a un PDF o a otra web", "Tu carta viva, editable desde una planilla"],
   ["Pedido", "Un botón de WhatsApp vacío", "Pedido armado, te llega ordenado"],
   ["Horarios", "Texto que nadie actualiza", "Muestra si estás abierto ahora"],
-  ["Reservas y fidelización", "No existen", "Módulos que se suman al mismo link"],
+  ["Horarios y ubicación", "Un link suelto más", "Integrados en la misma página"],
   ["Tu marca", "Diseño y logo de otro", "Tus colores, tu logo, tu subdominio"],
   ["Hecho para", "Cualquier rubro", "Locales gastronómicos"],
 ];
@@ -421,13 +421,13 @@ export function HubPropioResumen() {
             className="mb-4 inline-block px-2 py-1 font-mono-tech text-[11px] uppercase tracking-widest"
             style={{ border: "1px solid var(--color-accent)", color: "var(--color-accent)" }}
           >
-            En desarrollo
+            Disponible hoy
           </span>
           <h2 className="font-display text-2xl font-extrabold text-[var(--color-text)] sm:text-4xl">
             TU LINK EN BIO. PERO DE VERDAD TUYO.
           </h2>
           <p className="mt-3 font-sans text-base leading-relaxed text-[var(--color-muted)]">
-            Un solo link para Instagram y WhatsApp con tu carta, pedido, reservas y fidelización. Hecho para gastronomía, no
+            Un solo link para Instagram y WhatsApp con tu carta, pedido, ubicación y horarios. Hecho para gastronomía, no
             para cualquier rubro.
           </p>
         </div>
@@ -451,18 +451,18 @@ export function HubPropio() {
               className="mb-5 inline-block px-2 py-1 font-mono-tech text-[11px] uppercase tracking-widest"
               style={{ border: "1px solid var(--color-accent)", color: "var(--color-accent)" }}
             >
-              En desarrollo
+              Disponible hoy
             </span>
             <h2 className="font-display text-3xl font-extrabold text-[var(--color-text)] sm:text-5xl">
               TU LINK EN BIO. PERO DE VERDAD TUYO.
             </h2>
             <p className="mt-5 max-w-2xl font-sans text-lg leading-relaxed text-[var(--color-muted)]">
               Los links en bio genéricos sirven para cualquiera, y por eso no resuelven nada de tu local. El de DISHub está hecho
-              para gastronomía: un solo link para Instagram y WhatsApp que lleva a tu carta, al pedido, a la reserva y a la
-              tarjeta de fidelización, con tu marca y siempre al día.
+              para gastronomía: un solo link para Instagram y WhatsApp que lleva a tu carta, al pedido,
+              a tu ubicación y a tus horarios, con tu marca y siempre al día.
             </p>
             <div className="mt-8">
-              <BrutalBtn variant="primary" href="#planes">
+              <BrutalBtn variant="primary" href="/#planes">
                 Ver planes <ArrowRight size={16} />
               </BrutalBtn>
             </div>
