@@ -3,9 +3,41 @@ import { useState } from "react";
 import { SimpleNav, useReveal, Preloader, ClosingCTA } from "@/components/site";
 import { Marco } from "@/components/CartasEjemplo";
 import { Planes } from "@/components/Planes";
+import { PlanillaViva } from "@/components/PlanillaViva";
+import { FaqHome, FAQ_HOME_ITEMS } from "@/components/FaqHome";
 import { EJEMPLOS, type EjemploKey } from "@/lib/rubros";
 
 const SITE = "https://getdishub.app";
+const TITULO = "Carta digital con WhatsApp: precios y ejemplos | DISHub";
+const DESCRIPCION =
+  "Carta digital con QR y pedidos por WhatsApp, editable desde Google Sheets. Desde AR$ 175.000 y 15 días de prueba gratis. Mirá ejemplos y armá tu pedido.";
+
+const FAQ_CARTAS: Array<[string, string]> = [
+  ["¿Cuánto cuesta una carta digital?", "La Carta Digital cuesta AR$ 175.000 y la Carta + Pedido por WhatsApp AR$ 225.000, en pago único. El hosting con nosotros es opcional: AR$ 20.000 por mes. Valores de diciembre 2026/enero 2027."],
+  ["¿Puedo usar mi carta de Canva o en PDF?", "Sí, nos sirve como punto de partida. La convertimos en una carta pensada para el celular, que actualizás desde una planilla de Google sin volver a exportar el archivo."],
+  ["¿Cómo llegan los pedidos por WhatsApp?", "El cliente arma el pedido en la carta y te llega ordenado a tu WhatsApp, con lo que pidió y el total. No hay comisiones por venta."],
+  ...FAQ_HOME_ITEMS.filter(([q]) => /probarla|tarda|paga\?|cambio precios|por mi cuenta/.test(q)),
+];
+
+const schemaServicio = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Carta digital con pedidos por WhatsApp",
+  "provider": { "@type": "Organization", "@id": `${SITE}/#organization`, "name": "DISHub", "url": SITE },
+  "areaServed": "Argentina",
+  "url": `${SITE}/cartas`,
+  "offers": [
+    { "@type": "Offer", "name": "Carta Digital", "price": "175000", "priceCurrency": "ARS" },
+    { "@type": "Offer", "name": "Carta + Pedido por WhatsApp", "price": "225000", "priceCurrency": "ARS" },
+  ],
+};
+
+const schemaFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": FAQ_CARTAS.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })),
+};
+
 const schemaCartas = {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,15 +125,19 @@ const ORDEN: EjemploKey[] = ["pesto", "lugo", "bastards", "ronnin", "burgermust"
 export const Route = createFileRoute("/cartas")({
   head: () => ({
     meta: [
-      { title: "Cartas digitales hechas con DISHub | Café, pizzería, panadería — DISHub" },
-      { name: "description", content: "Ocho cartas digitales: café, empanadas y pizzas, panadería congelada, hamburgueserías y pizzería con pedido por WhatsApp. Probalas en vivo." },
-      { property: "og:title", content: "Cartas digitales hechas con DISHub" },
-      { property: "og:description", content: "Ocho cartas, cada una con su estilo. El problema de cada rubro y cómo lo resuelve la carta." },
+      { title: TITULO },
+      { name: "description", content: DESCRIPCION },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "twitter:title", content: TITULO },
+      { name: "twitter:description", content: DESCRIPCION },
+      { name: "twitter:image", content: "https://getdishub.app/og-image.png" },
+      { property: "og:title", content: TITULO },
+      { property: "og:description", content: DESCRIPCION },
       { property: "og:url", content: "https://getdishub.app/cartas" },
       { property: "og:image", content: "https://getdishub.app/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://getdishub.app/cartas" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(schemaCartas) }],
+    scripts: [schemaCartas, schemaServicio, schemaFaq].map((s) => ({ type: "application/ld+json", children: JSON.stringify(s) })),
   }),
   component: CartasPage,
 });
@@ -116,15 +152,19 @@ function CartasPage() {
 
       <section className="border-b border-(--color-border)">
         <div className="mx-auto max-w-4xl px-6 pt-20 pb-12 text-center">
-          <h1 className="reveal font-display text-4xl sm:text-6xl font-extrabold">OCHO CARTAS. OCHO ESTILOS.</h1>
+          <h1 className="reveal font-display text-3xl sm:text-5xl font-extrabold uppercase">Carta digital con pedidos por <span className="text-(--color-accent)">WhatsApp</span></h1>
           <p className="reveal font-sans text-lg text-(--color-muted) leading-relaxed mt-5">
-            Cada local tiene su marca y su forma de vender. Mirá las cartas en vivo. Tocá y navegá: es lo que ve un cliente al escanear el QR.
+            Tu carta con tu marca y su QR: el cliente elige y el pedido te llega ordenado, sin comisiones. Y la manejás vos desde una planilla de Google. Mirá las cartas en vivo, es lo que ve un cliente al escanear.
           </p>
+          <a href="#planes" className="reveal inline-block mt-6 font-mono-tech text-xs uppercase tracking-widest text-(--color-accent) hover:underline">
+            Ver precios y armar mi pedido ↓
+          </a>
         </div>
       </section>
 
       <section className="border-b border-(--color-border)">
-        <div className="mx-auto max-w-6xl px-6 py-16 grid grid-flow-row-dense gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <h2 className="reveal font-display text-2xl sm:text-4xl font-extrabold text-center pt-16 px-6">OCHO CARTAS. OCHO ESTILOS.</h2>
+        <div className="mx-auto max-w-6xl px-6 py-12 grid grid-flow-row-dense gap-5 md:grid-cols-2 lg:grid-cols-4">
           {ORDEN.map((k) => {
             const c = CASOS.find((x) => x.k === k)!;
             const e = EJEMPLOS[k];
@@ -150,7 +190,7 @@ function CartasPage() {
                   <span className="font-mono-tech text-[11px] uppercase tracking-widest text-(--color-muted)">
                     {c.estado} · {e.tipo}
                   </span>
-                  <h2 className={`font-display font-extrabold uppercase mt-2 mb-3 ${grande ? "text-4xl" : "text-xl"}`}>{e.nombre}</h2>
+                  <h3 className={`font-display font-extrabold uppercase mt-2 mb-3 ${grande ? "text-4xl" : "text-xl"}`}>{e.nombre}</h3>
                   {grande || ancha ? (
                     <>
                       <p className="font-sans text-sm text-(--color-muted) leading-relaxed mb-3">{c.problema}</p>
@@ -174,7 +214,11 @@ function CartasPage() {
         </div>
       </section>
 
+      <PlanillaViva />
+
       <Planes />
+
+      <FaqHome items={FAQ_CARTAS} />
 
       <ClosingCTA />
     </div>

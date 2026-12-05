@@ -3,13 +3,28 @@ import { useState } from "react";
 import { SimpleNav, useReveal, Preloader, ClosingCTA } from "@/components/site";
 import { HubPropio } from "@/components/HubPropio";
 
+const TITULO = "Link en bio para restaurantes, bares y cafés | DISHub";
+const DESCRIPCION =
+  "Link en bio para gastronomía: carta, pedido por WhatsApp, ubicación y horarios con tu marca, en un solo link para Instagram. De regalo con el plan Carta + Pedido.";
+const miga = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "DISHub", "item": "https://getdishub.app/" },
+    { "@type": "ListItem", "position": 2, "name": "Link en bio", "item": "https://getdishub.app/hub" },
+  ],
+};
+
 export const Route = createFileRoute("/hub")({
   head: () => ({
     meta: [
-      { title: "Link en bio para restaurantes | Carta y pedido en un solo link — DISHub" },
-      { name: "description", content: "Un link en bio hecho para gastronomía: carta, pedido por WhatsApp, ubicación y horarios con tu marca, en un solo link para Instagram." },
-      { property: "og:title", content: "Link en bio para restaurantes | DISHub" },
-      { property: "og:description", content: "Un solo link para Instagram y WhatsApp con tu carta, pedido, ubicación y horarios. Con tu marca." },
+      { title: TITULO },
+      { name: "description", content: DESCRIPCION },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "twitter:title", content: TITULO },
+      { name: "twitter:description", content: DESCRIPCION },
+      { property: "og:title", content: TITULO },
+      { property: "og:description", content: DESCRIPCION },
       { property: "og:url", content: "https://getdishub.app/hub" },
       { property: "og:image", content: "https://getdishub.app/og-image.png" },
     ],
@@ -17,6 +32,7 @@ export const Route = createFileRoute("/hub")({
       { rel: "canonical", href: "https://getdishub.app/hub" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Playfair+Display:wght@900&family=Special+Elite&display=swap" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(miga) }],
   }),
   component: HubPage,
 });

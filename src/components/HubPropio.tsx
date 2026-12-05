@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, X, MapPin, MessageCircle, UtensilsCrossed, CalendarDays, Star, Package } from "lucide-react";
 import { BrutalBtn } from "@/components/site";
+import { Hora } from "@/components/Hora";
 
 /* Link en bio propio de DISHub: mockup de celular + comparación contra un link genérico.
    Estado: disponible. No prometer reservas ni fidelización: todavía no existen. */
@@ -55,7 +56,7 @@ const MARCAS: Marca[] = [
     logo: { text: "PESTO", size: 34 },
     tagline: ["EMPANADAS ARTESANALES", "Y PIZZAS NAPOLITANAS"],
     saludo: ["Hola,", "qué pedimos"],
-    links: [[UtensilsCrossed, "Carta", "Empanadas y pizzas"], [MessageCircle, "Pedir", "Por WhatsApp"], [MapPin, "Retirá", "Cómo llegar"], [Star, "Reseña", "Contanos qué tal"]],
+    links: [[UtensilsCrossed, "Carta y pedido", "Elegí y pedí por WhatsApp"], [MapPin, "Retirá", "Cómo llegar"], [Star, "Reseña", "Contanos qué tal"]],
   },
   {
     id: "lugo", layout: "cartel", arte: "/ejemplos/lugo/assets/abuela-crema.svg", nombre: "LUGO", tipo: "Panadería y repostería", host: "lugo.getdishub.app",
@@ -91,7 +92,7 @@ const COMPARACION: Array<[string, string, string]> = [
   ["Carta", "Un link a un PDF o a otra web", "Tu carta viva, editable desde una planilla"],
   ["Pedido", "Un botón de WhatsApp vacío", "Pedido armado, te llega ordenado"],
   ["Horarios", "Texto que nadie actualiza", "Muestra si estás abierto ahora"],
-  ["Horarios y ubicación", "Un link suelto más", "Integrados en la misma página"],
+  ["Ubicación", "Un link suelto más", "Cómo llegar, en la misma página"],
   ["Tu marca", "Diseño y logo de otro", "Tus colores, tu logo, tu subdominio"],
   ["Hecho para", "Cualquier rubro", "Locales gastronómicos"],
 ];
@@ -105,17 +106,17 @@ function Estado({ m, mono }: { m: Marca; mono?: boolean }) {
       style={{ background: m.panel, border: `1px solid ${m.line}`, borderRadius: 999 }}
     >
       <span style={{ width: 7, height: 7, borderRadius: 999, background: m.accent, boxShadow: `0 0 8px ${m.accent}` }} />
-      Abierto · 12:00
+      Abierto · <Hora />
     </div>
   );
 }
 
 function Pie({ m }: { m: Marca }) {
   return (
-    <>
-      <p className="mt-4 text-center font-mono-tech text-[10px] tracking-widest" style={{ color: m.soft }}>{m.host}</p>
+    <div className="absolute inset-x-0 bottom-3">
+      <p className="text-center font-mono-tech text-[10px] tracking-widest" style={{ color: m.soft }}>{m.host}</p>
       <div className="mx-auto mt-3 h-[4px] w-24" style={{ background: m.ink, borderRadius: 999, opacity: 0.7 }} />
-    </>
+    </div>
   );
 }
 
@@ -129,7 +130,7 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
   if (m.layout === "ticket") {
     const typed = "'Special Elite', 'Courier New', monospace";
     return (
-      <div className="px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
+      <div className="pantalla px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
         <div className="flex items-center gap-3">
           {m.arte && <img src={m.arte} alt="" style={{ height: 54, width: 54, borderRadius: 999 }} />}
           <div>
@@ -171,7 +172,7 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
   if (m.layout === "pedir") {
     const [PIcon] = pedir;
     return (
-      <div className="px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
+      <div className="pantalla px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
         <div className="flex items-center justify-between">
           <span style={hd(30, { color: A.accent, letterSpacing: "0.03em" })}>{m.logo && "text" in m.logo ? m.logo.text : ""}</span>
           <Estado m={m} />
@@ -203,7 +204,7 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
   /* CARTEL (LUGO): bloque de color a sangre + botones tipo sticker */
   if (m.layout === "cartel") {
     return (
-      <div style={{ background: A.bg, color: A.ink }}>
+      <div className="pantalla" style={{ background: A.bg, color: A.ink }}>
         <div className="relative px-4 pb-5 pt-12" style={{ background: A.accent, color: A.onAccent }}>
           <span style={hd(58, { lineHeight: 0.85, letterSpacing: "0.01em" })}>{"text" in m.logo ? m.logo.text : ""}</span>
           <p className="mt-3 font-sans text-[10px] font-bold uppercase leading-snug tracking-wider" style={{ maxWidth: "55%" }}>
@@ -244,9 +245,9 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
   /* EDITORIAL (PESTO): tipografía grande y renglones, sin cajas */
   if (m.layout === "editorial") {
     return (
-      <div className="px-5 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
+      <div className="pantalla px-5 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
         <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest" style={{ color: A.soft }}>
-          <span className="flex items-center gap-1.5"><span style={{ width: 6, height: 6, borderRadius: 99, background: A.accent }} /> Abierto · 12:00</span>
+          <span className="flex items-center gap-1.5"><span style={{ width: 6, height: 6, borderRadius: 99, background: A.accent }} /> Abierto · <Hora /></span>
           <span>Carta</span>
         </div>
         <p className="mt-6" style={hd(64, { lineHeight: 0.85, letterSpacing: "-0.02em" })}>{"text" in m.logo ? m.logo.text : ""}</p>
@@ -277,7 +278,7 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
   /* CENTRADO (Olazábal): ilustración, logo y botones tipo píldora */
   if (m.layout === "centrado") {
     return (
-      <div className="px-5 pb-6 pt-12 text-center" style={{ background: A.bg, color: A.ink }}>
+      <div className="pantalla px-5 pb-6 pt-12 text-center" style={{ background: A.bg, color: A.ink }}>
         {m.arte && <img src={m.arte} alt="" className="mx-auto" style={{ height: 96, width: "auto" }} />}
         {"src" in m.logo && <img src={m.logo.src} alt="" className="mx-auto mt-1" style={{ height: m.logo.h, width: "auto" }} />}
         <p className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.25em]" style={{ color: A.soft }}>{m.tagline[0]} · {m.tagline[1]}</p>
@@ -310,7 +311,7 @@ function Pantalla({ m, hd }: { m: Marca; hd: Hd }) {
 
   /* GRILLA (Ardente): mosaico 2x2 */
   return (
-    <div className="px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
+    <div className="pantalla px-4 pb-6 pt-12" style={{ background: A.bg, color: A.ink }}>
       <div className="flex items-center justify-between" style={{ minHeight: 52 }}>
         {"src" in m.logo && <img src={m.logo.src} alt="" width={m.logo.w} height={m.logo.h} style={{ borderRadius: m.logo.radius ?? 0, height: m.logo.h, width: "auto" }} />}
         <div className="text-right" style={{ fontFamily: BEBAS, fontSize: 13, letterSpacing: "0.06em", lineHeight: 1.2, color: A.soft }}>
@@ -363,10 +364,10 @@ function PhoneMock({ m }: { m: Marca }) {
           boxShadow: "0 0 0 1px #000, 10px 12px 0 var(--color-accent-shadow), 0 30px 60px rgba(0,0,0,0.6)",
         }}
       >
-        <div className="relative overflow-hidden" style={{ borderRadius: 36 }}>
+        <div className="relative h-[576px] overflow-hidden [&_.pantalla]:h-full" style={{ borderRadius: 36, background: m.bg }}>
           {/* barra de estado + isla */}
           <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-3 font-sans text-[11px] font-semibold" style={{ color: m.layout === "cartel" ? A.onAccent : A.ink }}>
-            <span>12:00</span>
+            <span><Hora /></span>
             <span className="flex items-center gap-1">
               <span style={{ width: 14, height: 8, borderRadius: 2, border: `1px solid ${m.layout === "cartel" ? A.onAccent : A.ink}` }} />
             </span>
@@ -453,16 +454,19 @@ export function HubPropio() {
             >
               Disponible hoy
             </span>
-            <h2 className="font-display text-3xl font-extrabold text-[var(--color-text)] sm:text-5xl">
+            <h1 className="font-display text-3xl font-extrabold text-[var(--color-text)] sm:text-5xl">
               TU LINK EN BIO. PERO DE VERDAD TUYO.
-            </h2>
+            </h1>
             <p className="mt-5 max-w-2xl font-sans text-lg leading-relaxed text-[var(--color-muted)]">
               Los links en bio genéricos sirven para cualquiera, y por eso no resuelven nada de tu local. El de DISHub está hecho
               para gastronomía: un solo link para Instagram y WhatsApp que lleva a tu carta, al pedido,
               a tu ubicación y a tus horarios, con tu marca y siempre al día.
             </p>
+            <p className="mt-6 font-display font-bold uppercase text-(--color-text)">
+              🎁 Tu Hub (link en bio) <span className="text-(--color-accent)">de regalo</span> con Carta + Pedido, hasta enero 2027.
+            </p>
             <div className="mt-8">
-              <BrutalBtn variant="primary" href="/#planes">
+              <BrutalBtn variant="primary" href="/cartas#planes">
                 Ver planes <ArrowRight size={16} />
               </BrutalBtn>
             </div>

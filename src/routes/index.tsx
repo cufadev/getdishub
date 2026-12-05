@@ -8,8 +8,7 @@ import { Nav, Footer, BrutalBtn, WhatsAppFloatButton, useReveal, Preloader } fro
 import { FaqHome, FAQ_HOME_ITEMS } from "@/components/FaqHome";
 import { CartasHechas } from "@/components/CartasEjemplo";
 import { HubPropioResumen } from "@/components/HubPropio";
-import { PlanillaViva } from "@/components/PlanillaViva";
-import { Planes } from "@/components/Planes";
+import { PlanesResumen } from "@/components/Planes";
 import { track } from "@/lib/analytics";
 import { waLink, type PlanKey } from "@/lib/whatsapp";
 
@@ -41,7 +40,7 @@ const schemaOrganization = {
   "alternateName": ["Dishub", "DishHub", "Dish Hub", "getdishub"],
   "url": SITE,
   "logo": `${SITE}/apple-touch-icon.png`,
-  "description": "Hub digital para locales gastronómicos: carta digital, QR, pedidos por WhatsApp y mesas conectadas.",
+  "description": "Hub digital para locales gastronómicos: carta digital editable desde Google Sheets, QR, pedidos por WhatsApp y link en bio.",
   "areaServed": ["Argentina", "México", "Colombia", "Chile", "Perú", "España"].map((name) => ({ "@type": "Country", name })),
   "email": "hola@getdishub.app",
   "sameAs": ["https://www.instagram.com/dishub.app/"],
@@ -81,8 +80,8 @@ const schemaFAQ = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DISHub — Carta digital con QR para restaurantes, bares y cafés | Menú digital sin app" },
-      { name: "description", content: "DISHub es el hub digital de tu local: carta digital con tu marca que editás desde una planilla de Google, QR para las mesas y pedido por WhatsApp. Sin comisiones. Desarrollo en pago único." },
+      { title: "Carta digital con QR para bares, cafés y restaurantes | DISHub" },
+      { name: "description", content: "Carta digital con tu marca que editás desde Google Sheets, con QR y pedido por WhatsApp. Sin comisiones, pago único y 15 días de prueba gratis." },
       { name: "keywords", content: "carta digital restaurante, menú digital QR, carta QR para bar, pedido por WhatsApp restaurante, menú digital sin app, carta digital Argentina, menú digital para café" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:url", content: `${SITE}/` },
@@ -257,6 +256,10 @@ function Hero() {
             </span><br />
             Y AL DÍA.
           </h1>
+          <p className="font-display font-bold text-xl sm:text-2xl text-(--color-text) mb-4 max-w-xl leading-snug">
+            La manejás desde una <span className="text-(--color-accent)">planilla de Google</span>: cambiás un precio y la carta se actualiza.{" "}
+            <a href="/cartas#planilla" className="underline underline-offset-4">Probalo</a>.
+          </p>
           <p className="font-sans text-lg text-[var(--color-muted)] mb-10 max-w-xl leading-relaxed">
             DISHub es el hub digital para restaurantes, bares, cafés, pizzerías, dark kitchens y food trucks: carta, pedidos y mesas en un solo lugar. Hoy arrancás con tu carta, el QR y el pedido por WhatsApp; el resto se suma cuando lo necesites.
           </p>
@@ -441,7 +444,7 @@ function PainSection() {
                 className="font-display text-base font-bold uppercase tracking-widest"
                 style={{ color: "#c0504f" }}
               >
-                Hoy, tu restaurante<br />depende de:
+                Hoy, tu local<br />depende de:
               </h3>
             </div>
 
@@ -499,46 +502,6 @@ function PainSection() {
         </div>
 
         {/* Comparativa visual antes / después */}
-        <div className="reveal flex flex-col md:flex-row gap-6 mt-16">
-          <div className="flex-1">
-            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--color-muted)] mb-3 flex items-center gap-2">
-              <X size={14} strokeWidth={2.5} style={{ color: "#a0a0a0" }} />
-              // antes
-            </div>
-            <img
-              src="/images/antes-pizarron.jpg"
-              alt="Pizarrón con menú escrito a mano, antes de DishHub"
-              loading="lazy"
-              className="w-full h-64 object-cover block"
-              style={{ borderRadius: 0, border: "2px solid var(--color-border)" }}
-              onError={(e) => {
-                const img = e.currentTarget;
-                img.style.display = "none";
-                const parent = img.parentElement;
-                if (parent) parent.style.background = "#0d0d0d";
-              }}
-            />
-          </div>
-          <div className="flex-1">
-            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--color-accent)] mb-3 flex items-center gap-2">
-              <Check size={14} strokeWidth={2.5} style={{ color: "#E8743B" }} />
-              // con dishub
-            </div>
-            <img
-              src="/images/despues-carta.jpg"
-              alt="Carta digital de DishHub en un celular"
-              loading="lazy"
-              className="w-full h-64 object-cover block"
-              style={{ borderRadius: 0, border: "2px solid #E8743B" }}
-              onError={(e) => {
-                const img = e.currentTarget;
-                img.style.display = "none";
-                const parent = img.parentElement;
-                if (parent) parent.style.background = "#0d0d0d";
-              }}
-            />
-          </div>
-        </div>
 
         {/* Línea de cierre */}
         <p
@@ -838,7 +801,7 @@ function Productos() {
 /* ---------- cómo funciona ---------- */
 function Como() {
   const steps = [
-    ["01", "NOS PASÁS TU CARTA", "Tu carta, tu logo y los datos del local: horarios, Instagram y dirección."],
+    ["01", "NOS PASÁS TU CARTA", "Tu carta, tu logo y los datos del local. ¿La tenés en Canva, en PDF o en una foto? Con eso alcanza."],
     ["02", "LA ARMAMOS CON TU MARCA", "En alrededor de una semana la probás 15 días gratis; si la aprobás, te dejamos tu planilla de Google para editarla."],
     ["03", "SALÍS AL AIRE", "Carta online y QR listos para imprimir, en tu dominio o en un subdominio nuestro."],
   ];
@@ -852,7 +815,7 @@ function Como() {
           {steps.map(([n, t, d], i) => (
             <div key={n} className="reveal relative">
               <div
-                className="p-6"
+                className="p-6 h-full"
                 style={{
                   background: "var(--color-surface)",
                   borderLeft: "4px solid var(--color-accent)",
@@ -1008,13 +971,23 @@ const audiencias = [
   },
   {
     id: "pizza", label: "Pizzería / delivery",
-    body: "También para dark kitchens y food trucks. Tu cliente arma el pedido en la carta y te llega ordenado por WhatsApp. Sin comisiones por venta.",
+    body: "Tu cliente arma el pedido en la carta y te llega ordenado por WhatsApp. Sin comisiones por venta.",
     plan: "CARTA + PEDIDO", stat: "0% de comisiones",
   },
   {
     id: "resto", label: "Restaurante",
     body: "Una carta cuidada con tu marca y QR en las mesas. La mantenés vos desde una planilla de Google.",
     plan: "CARTA DIGITAL", stat: "Sin panel ni contraseñas",
+  },
+  {
+    id: "truck", label: "Food truck",
+    body: "Un QR en el mostrador y la carta al día: si algo se agota, lo sacás desde el celular. La fila elige antes de llegar a la ventanilla.",
+    plan: "CARTA DIGITAL", stat: "Sin reimprimir carteles",
+  },
+  {
+    id: "dark", label: "Dark kitchen",
+    body: "Sin salón, tu carta es tu local. El cliente arma el pedido y te llega ordenado por WhatsApp, sin comisiones por venta.",
+    plan: "CARTA + PEDIDO", stat: "0% de comisiones",
   },
 ];
 
@@ -1074,7 +1047,7 @@ function CTAFinal() {
     <section id="cta" style={{ background: "var(--color-accent)" }}>
       <div className="mx-auto max-w-7xl px-6 py-24">
         <h2 className="reveal font-display font-extrabold leading-[0.95] text-[var(--color-bg)] text-[40px] sm:text-6xl lg:text-[64px] mb-10">
-          TU RESTAURANTE<br />
+          TU LOCAL<br />
           MERECE MÁS<br />
           QUE UN LINK DE<br />
           INSTAGRAM.
@@ -1136,8 +1109,7 @@ function Index() {
       <CartasHechas />
       <PainSection />
       <Como />
-      <PlanillaViva />
-      <Planes />
+      <PlanesResumen />
       {/* CasosReales: sacada temporalmente, faltan terminar los casos y reordenar la sección */}
       <ParaQuien />
       <FaqHome />

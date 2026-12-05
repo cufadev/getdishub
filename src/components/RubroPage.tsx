@@ -169,7 +169,7 @@ export function RubroPage({ r }: { r: Rubro }) {
             <div className="font-mono-tech text-[11px] uppercase tracking-widest text-(--color-muted) mb-2">{r.plan.nombre}</div>
             <div className="font-display text-4xl font-extrabold text-(--color-accent) mb-3">{r.plan.precio}</div>
             <p className="font-sans text-sm text-(--color-muted) leading-relaxed mb-6">{r.plan.nota}</p>
-            <BrutalBtn href="/#planes" variant="primary">Ver planes <ArrowRight size={16} /></BrutalBtn>
+            <BrutalBtn href="/cartas#planes" variant="primary">Ver planes <ArrowRight size={16} /></BrutalBtn>
           </div>
         </div>
       </section>

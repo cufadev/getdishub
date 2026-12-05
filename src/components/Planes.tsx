@@ -103,18 +103,39 @@ const PLANES = {
 const HOSTING_MES = 20000;
 const pesos = (n: number) => `AR$ ${n.toLocaleString("es-AR")}`;
 
-function Resumen({ plan, hosting, dominio, onDominio }: { plan: keyof typeof PLANES; hosting: boolean; dominio: boolean; onDominio: (v: boolean) => void }) {
+/* nosotros: tucarta.getdishub.app · nuevo: dominio nuevo que gestionamos · propio: el cliente ya tiene */
+type Donde = "nosotros" | "nuevo" | "propio";
+
+function Resumen({ plan, donde }: { plan: keyof typeof PLANES; donde: Donde }) {
   const { nombre, precio } = PLANES[plan];
   const mitad = pesos(precio / 2);
-  const donde = hosting
-    ? `con ustedes (tucarta.getdishub.app), ${pesos(HOSTING_MES)} por mes`
-    : "en mi hosting y dominio, sin mensual";
-  const conDominio = hosting && dominio;
-  const mensaje = `Hola! Vengo de la web de DISHub y quiero probar 15 días gratis.\nPlan: ${nombre} (${pesos(precio)}, pago único)\nDónde vive: ${donde}${hosting ? `\nDominio propio: ${dominio ? "sí, quiero cotizarlo" : "no"}` : ""}`;
+  const hosting = donde !== "propio";
+  const direccion = donde === "nuevo" ? "un dominio nuevo, a mi nombre (a cotizar)" : "tucarta.getdishub.app (incluida)";
+  const regalo = plan === "carta_pedido";
+  /* Los *asteriscos* son negrita en WhatsApp. */
+  const mensaje = [
+    "Hola! Vengo de la web de DISHub.",
+    "Quiero *probar 15 días gratis*.",
+    "",
+    "*MI PEDIDO*",
+    `• Plan: ${nombre}`,
+    `• Desarrollo: ${pesos(precio)} (pago único)`,
+    hosting ? `• Hosting: con ustedes, ${pesos(HOSTING_MES)} por mes` : "• Hosting: ya tengo el mío (sin mensual)",
+    hosting ? `• Dirección: ${direccion}` : "• Dominio: ya tengo el mío",
+    ...(regalo ? ["• Link en bio (Hub): de regalo"] : []),
+    "",
+    "*PAGOS*",
+    "• Prueba de 15 días: gratis",
+    `• Al aprobar: ${mitad}`,
+    `• A los 30 días: ${mitad}`,
+    "",
+    "Mi local se llama: ",
+  ].join("\n");
   const filas: Array<[string, string]> = [
     [nombre, `${pesos(precio)} · pago único`],
     ["Hosting", hosting ? `${pesos(HOSTING_MES)} / mes` : "Tuyo · sin mensual"],
-    ...(conDominio ? [["Dominio propio", "A cotizar"] as [string, string]] : []),
+    ...(donde === "nuevo" ? [["Dominio nuevo", "A cotizar"] as [string, string]] : []),
+    ...(regalo ? [["Link en bio (Hub)", "🎁 De regalo"] as [string, string]] : []),
     ["Prueba de 15 días", "Gratis"],
     ["Al aprobar (50 %)", mitad],
     ["A los 30 días (50 %)", mitad],
@@ -130,18 +151,12 @@ function Resumen({ plan, hosting, dominio, onDominio }: { plan: keyof typeof PLA
           </div>
         ))}
       </dl>
-      {hosting && (
-        <label className="flex items-start gap-3 mb-6 font-sans text-sm text-(--color-text) cursor-pointer">
-          <input type="checkbox" checked={dominio} onChange={(e) => onDominio(e.target.checked)} className="mt-0.5 size-4 accent-(--color-accent)" />
-          Además, quiero una dirección propia como tulocal.com.ar en lugar de tucarta.getdishub.app. El dominio se cotiza aparte.
-        </label>
-      )}
       <a
         href={whatsappHref(mensaje)}
         target="_blank"
         rel="noopener"
         onClick={() => {
-          track("plan_click", { plan, hosting });
+          track("plan_click", { plan, donde });
           track("whatsapp_click", { origen: "resumen" });
         }}
         className="block w-full text-center font-display font-extrabold uppercase tracking-wide text-sm py-3 bg-(--color-accent) text-(--color-bg)"
@@ -154,25 +169,24 @@ function Resumen({ plan, hosting, dominio, onDominio }: { plan: keyof typeof PLA
 
 export function Planes() {
   const [plan, setPlan] = useState<keyof typeof PLANES | null>(null);
-  const [hosting, setHosting] = useState<boolean | null>(null);
-  const [dominio, setDominio] = useState(false);
+  const [donde, setDonde] = useState<Donde | null>(null);
   const irA = (id: string) => setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   const elegir = (p: keyof typeof PLANES) => {
     setPlan(p);
-    irA(hosting === null ? "hosting" : "resumen");
+    irA("hosting");
   };
-  const elegirHosting = (v: boolean) => {
-    setHosting(v);
+  const elegirDonde = (v: Donde) => {
+    setDonde(v);
     irA(plan ? "resumen" : "planes");
   };
   const mantenimiento = [
     "Hosting con HTTPS, siempre online",
     "Dirección incluida: tucarta.getdishub.app",
-    "Cambios de contenido: todo lo que no puedas hacer vos desde la planilla",
+    "Cambios chicos que no puedas hacer desde la planilla: un texto, una foto tuya, el logo o un horario",
     "Soporte por WhatsApp en horario hábil",
-    "Corrección de errores sin costo",
+    "Si algo de la carta falla, lo arreglamos sin costo",
     "Respaldo de la carta y la planilla",
-    "Reposición del QR si algo cambia",
+    "Si algo cambia, te mandamos el QR nuevo (archivo para imprimir)",
   ];
   return (
     <section id="planes" className="border-b border-[var(--color-border)]">
@@ -182,6 +196,8 @@ export function Planes() {
         </h2>
         <div className="reveal text-center mb-16">
           <p className="inline-block font-display font-extrabold uppercase tracking-wide text-lg sm:text-2xl bg-(--color-accent) text-(--color-bg) px-5 py-3" style={{ boxShadow: "5px 5px 0 var(--color-accent-shadow)" }}>★ 15 días de prueba gratis, antes de pagar</p>
+          <p className="mt-5 font-display font-bold uppercase text-base sm:text-lg text-(--color-text)">🎁 Link en bio (Hub) <span className="text-(--color-accent)">de regalo</span> con Carta + Pedido</p>
+          <p className="font-sans text-xs text-(--color-muted) mt-1">El Hub es una sola página para tu Instagram con carta, pedido, ubicación y horarios. Va con el plan, uses nuestro hosting o el tuyo. Hasta enero 2027.</p>
           <p className="font-mono-tech text-xs uppercase tracking-widest text-[var(--color-muted)] mt-5">// desarrollo en un solo pago · hosting opcional</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -209,6 +225,7 @@ export function Planes() {
               [true, "El pedido te llega ordenado por WhatsApp"],
               [true, "Especiales del día con vigencia automática"],
               [true, "Sin comisiones por venta"],
+              [true, "🎁 Link en bio (Hub) de regalo"],
             ]}
             cta="Quiero Carta + Pedido" selected={plan === "carta_pedido"} onSelect={() => elegir("carta_pedido")} borderColor="#E8743B" shadowColor="#b85a2b" badge="Recomendado"
           />
@@ -223,23 +240,23 @@ export function Planes() {
             ¿DÓNDE VIVE TU CARTA?
           </h3>
           <p className="reveal font-sans text-[var(--color-muted)] text-center max-w-2xl mx-auto mb-12 leading-relaxed">
-            Los precios de arriba son solo el desarrollo. El hosting lo elegís vos.
+            Los precios de arriba son solo el desarrollo. Elegí la opción que te calce.
           </p>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div className="reveal p-8 flex flex-col" style={{ background: "var(--color-surface)", border: "2px solid #2a2a2a" }}>
               <div className="font-display text-xl font-extrabold uppercase text-[var(--color-text)] mb-2">Ya tengo hosting y dominio</div>
               <p className="font-sans text-sm text-[var(--color-muted)] leading-relaxed mb-4">
-                Si ya tenés dónde alojarla, te entregamos la carta lista para publicar. Sin cargo mensual con nosotros.
+                Nos sumamos al tuyo: publicamos la carta ahí. Sin cargo mensual con nosotros.
               </p>
               <div className="font-mono-tech text-xs uppercase tracking-widest text-[var(--color-muted)] mt-auto mb-4">Bienvenido, sin vueltas</div>
               <button
                 type="button"
-                aria-pressed={hosting === false}
-                onClick={() => elegirHosting(false)}
+                aria-pressed={donde === "propio"}
+                onClick={() => elegirDonde("propio")}
                 className="block w-full text-center font-display font-extrabold uppercase tracking-wide text-sm py-3 transition-all hover:-translate-y-0.5"
-                style={{ border: "2px solid #f5f0e8", background: hosting === false ? "#f5f0e8" : "transparent", color: hosting === false ? "#0d0d0d" : "#f5f0e8" }}
+                style={{ border: "2px solid #f5f0e8", background: donde === "propio" ? "#f5f0e8" : "transparent", color: donde === "propio" ? "#0d0d0d" : "#f5f0e8" }}
               >
-                {hosting === false ? "✓ Elegido" : "Ya tengo el mío →"}
+                {donde === "propio" ? "✓ Elegido" : "Ya tengo el mío →"}
               </button>
             </div>
             <div
@@ -252,7 +269,7 @@ export function Planes() {
                 <s className="mr-3 text-xl font-bold text-[var(--color-muted)]">
                   <span className="sr-only">Precio anterior </span>AR$ 35.000
                 </s>
-                AR$ 20.000 / mes
+                <span className="inline-block whitespace-nowrap">AR$ 20.000 / mes</span>
               </div>
               <div className="font-mono-tech text-xs text-[var(--color-muted)] mb-5">hosting + subdominio + mantenimiento</div>
               <ul className="space-y-3 mb-6">
@@ -265,27 +282,77 @@ export function Planes() {
               </ul>
               <button
                 type="button"
-                aria-pressed={hosting === true}
-                onClick={() => elegirHosting(true)}
+                aria-pressed={donde === "nosotros"}
+                onClick={() => elegirDonde("nosotros")}
                 className="mt-auto block w-full text-center font-display font-extrabold uppercase tracking-wide text-sm py-3 transition-all hover:-translate-y-0.5"
-                style={{ border: "2px solid #E8743B", background: hosting === true ? "#E8743B" : "transparent", color: hosting === true ? "#0d0d0d" : "#E8743B" }}
+                style={{ border: "2px solid #E8743B", background: donde === "nosotros" ? "#E8743B" : "transparent", color: donde === "nosotros" ? "#0d0d0d" : "#E8743B" }}
               >
-                {hosting === true ? "✓ Elegido" : "Quiero el hosting →"}
+                {donde === "nosotros" ? "✓ Elegido" : "Quiero el hosting →"}
+              </button>
+            </div>
+            <div className="reveal p-8 flex flex-col" style={{ background: "var(--color-surface)", border: "2px solid #2a2a2a" }}>
+              <div className="font-display text-xl font-extrabold uppercase text-(--color-text) mb-2">Quiero un dominio nuevo</div>
+              <p className="font-sans text-sm text-(--color-muted) leading-relaxed mb-4">
+                ¿Estás abriendo y querés una dirección tuya, como tulocal.com.ar, sin ocuparte? La registramos a tu nombre y la gestionamos.
+              </p>
+              <div className="font-mono-tech text-xs text-(--color-muted) mt-auto mb-4">{pesos(HOSTING_MES)} / mes con todo lo de “Con nosotros” + dominio a cotizar</div>
+              <button
+                type="button"
+                aria-pressed={donde === "nuevo"}
+                onClick={() => elegirDonde("nuevo")}
+                className="block w-full text-center font-display font-extrabold uppercase tracking-wide text-sm py-3 transition-all hover:-translate-y-0.5"
+                style={{ border: "2px solid #f5f0e8", background: donde === "nuevo" ? "#f5f0e8" : "transparent", color: donde === "nuevo" ? "#0d0d0d" : "#f5f0e8" }}
+              >
+                {donde === "nuevo" ? "✓ Elegido" : "Quiero el mío →"}
               </button>
             </div>
           </div>
         </div>
 
-        {plan && hosting !== null && (
+        {plan && donde !== null && (
           <div className="scroll-mt-24">
-            <Resumen plan={plan} hosting={hosting} dominio={dominio} onDominio={setDominio} />
+            <Resumen plan={plan} donde={donde} />
           </div>
         )}
 
         <div className="reveal mt-10 font-mono-tech text-xs text-[var(--color-muted)] space-y-1 max-w-4xl mx-auto">
-          <p>* El mantenimiento no incluye rediseños, secciones nuevas, fotografía gastronómica ni la impresión del QR; se cotizan aparte.</p>
-          <p>* Con nosotros, tu carta queda en tucarta.getdishub.app sin costo extra. Si preferís una dirección propia (.com.ar o .com), la compra y renovación del dominio se cotizan aparte. Si ya tenés hosting y dominio, siguen por tu cuenta.</p>
+          <p>* El mantenimiento no incluye rediseños, secciones nuevas ni rehacer una sección existente, fotografía gastronómica o la impresión del QR; se cotizan aparte. El QR se entrega como archivo digital: la impresión y la colocación corren por tu cuenta.</p>
+          <p>* Con nosotros, tu carta queda en tucarta.getdishub.app sin costo extra. Con un dominio nuevo (.com.ar o .com), la compra y renovación se cotizan aparte. Si ya tenés hosting y dominio, siguen por tu cuenta.</p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* Versión corta para la home: precio y salto al pedido en /cartas. */
+export function PlanesResumen() {
+  const detalle = {
+    carta: "Tu carta con tu marca, QR y planilla para editar precios.",
+    carta_pedido: "Todo lo anterior, más carrito y pedido ordenado por WhatsApp.",
+  };
+  return (
+    <section id="planes" className="border-b border-(--color-border)">
+      <div className="mx-auto max-w-4xl px-6 py-24 text-center">
+        <h2 className="reveal font-display text-3xl sm:text-5xl font-extrabold text-(--color-text) mb-8">
+          PLANES DIS<span className="text-(--color-accent)">Hub</span>
+        </h2>
+        <p className="reveal inline-block font-display font-extrabold uppercase tracking-wide text-lg sm:text-2xl bg-(--color-accent) text-(--color-bg) px-5 py-3 mb-12" style={{ boxShadow: "5px 5px 0 var(--color-accent-shadow)" }}>
+          ★ 15 días de prueba gratis, antes de pagar
+        </p>
+        <div className="grid sm:grid-cols-2 gap-6 text-left">
+          {(Object.keys(PLANES) as Array<keyof typeof PLANES>).map((k) => (
+            <div key={k} className="reveal p-8" style={{ background: "var(--color-surface)", border: "2px solid var(--color-accent)" }}>
+              <h3 className="font-display text-xl font-extrabold uppercase text-(--color-text) mb-2">{PLANES[k].nombre}</h3>
+              <div className="font-display text-3xl font-extrabold text-(--color-text)">{pesos(PLANES[k].precio)}</div>
+              <div className="font-mono-tech text-xs text-(--color-muted) mt-1 mb-4">pago único · sin hosting</div>
+              <p className="font-sans text-sm text-(--color-muted) leading-relaxed">{detalle[k]}</p>
+            </div>
+          ))}
+        </div>
+        <p className="reveal font-sans text-sm text-(--color-muted) mt-8 mb-6">Hosting con nosotros, opcional: {pesos(HOSTING_MES)} por mes. 🎁 Con Carta + Pedido, link en bio (Hub) de regalo hasta enero 2027.</p>
+        <a href="/cartas#planes" onClick={() => track("cta_armar_pedido")} className="reveal inline-block font-display font-extrabold uppercase tracking-wide text-sm px-8 py-4 bg-(--color-accent) text-(--color-bg)">
+          Armar mi pedido →
+        </a>
       </div>
     </section>
   );

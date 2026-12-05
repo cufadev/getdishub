@@ -454,10 +454,10 @@ export function ClosingCTA() {
     <section style={{ background: "var(--color-accent)" }}>
       <div className="mx-auto max-w-7xl px-6 py-24">
         <h2 className="reveal font-display font-extrabold leading-[0.95] text-(--color-bg) text-[40px] sm:text-6xl lg:text-[64px] mb-10">
-          ¿QUERÉS ESTO<br />PARA TU RESTAURANTE?
+          ¿QUERÉS ESTO<br />PARA TU LOCAL?
         </h2>
         <div className="reveal flex flex-wrap gap-4">
-          <BrutalBtn variant="dark" href="/#planes">Ver planes <ArrowRight size={16} /></BrutalBtn>
+          <BrutalBtn variant="dark" href="/cartas#planes">Ver planes <ArrowRight size={16} /></BrutalBtn>
           <a
             href="/agendar"
             className="inline-flex items-center justify-center gap-2 font-display font-extrabold uppercase tracking-wide px-6 py-3 text-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"

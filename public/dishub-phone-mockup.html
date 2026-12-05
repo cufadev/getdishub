@@ -305,7 +305,7 @@
   <div class="screen">
 
     <div class="status-bar">
-      <div class="status-time">21:05</div>
+      <div class="status-time" id="hora">--:--</div>
       <div class="status-icons">
         <span>▪▪▪</span>
         <span>WiFi</span>
@@ -407,5 +407,14 @@
   setInterval(updateClock, 10000);
 </script>
 
+<script>
+  (function () {
+    function poner() {
+      document.getElementById("hora").textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    }
+    poner();
+    setInterval(poner, 5000);
+  })();
+</script>
 </body>
 </html>
