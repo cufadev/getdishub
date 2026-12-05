@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SimpleNav, useReveal, Preloader, ClosingCTA } from "@/components/site";
 import { Marco } from "@/components/CartasEjemplo";
+import { Planes } from "@/components/Planes";
 import { EJEMPLOS, type EjemploKey } from "@/lib/rubros";
 
 const SITE = "https://getdishub.app";
@@ -172,6 +173,8 @@ function CartasPage() {
           })}
         </div>
       </section>
+
+      <Planes />
 
       <ClosingCTA />
     </div>
